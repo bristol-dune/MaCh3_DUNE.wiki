@@ -30,3 +30,25 @@ make install
 ```
 
 ## Setting up runtime environment for `DUNE_Mach3` on `hm01.dice.priv`
+
+Follow these steps every time you need to use `DUNE_Mach3` in a fresh shell.
+
+1. Source the following script to load software libraries needed by `Mach3_DUNE`.
+```
+cd MaCh3_DUNE
+source setup_dune_env.sh
+```
+2. Source the following script to set the library paths for `Mach3_DUNE` compiled objects.
+```
+source setup_dune_mach3_env.sh
+```
+
+`N.B.` If `setup_dune_mach3_env.sh` does not exist create it by executing the command below.
+
+```
+echo "export OMP_NUM_THREADS=8" > setup_dune_mach3_env.sh
+echo "source ./build/bin/setup.MaCh3.sh" >> setup_dune_mach3_env.sh
+echo "source ./build/bin/setup.MaCh3DUNE.sh" >> setup_dune_mach3_env.sh
+echo "source ./build/bin/setup.NuOscillator.sh" >> setup_dune_mach3_env.sh
+chmod +x setup_dune_mach3_env.sh
+```
