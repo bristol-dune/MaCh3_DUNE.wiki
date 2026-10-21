@@ -13,6 +13,11 @@ The file, `Configs/Samples/SampleHandler_FD_Atm.yaml`, contains the parameters r
 * `AnalysisOptions`: parameters relevant to the overall sample. For example, `FCPCSeparation`, controls which events are categorised as fully contained (`FC`), or partially contained (`PC`). 
 * `Samples`: the names of the sub-samples or selections we will split our data into. For example, (`nu_e` or `nu_mu` like interactions).
 * For each sub-sample name, e.g. `Atm_FC_nuelike`: the sample variables and their binning for the relevant sub-sample.
+  * `SampleTitle`: the sample title
+  * `Binning`: the variable and bid edges for the histograms used in the likelihood calculation
+    * `VarStr`: list of variables for histograms
+    * `VarBins`: bin edges for the histogram variables
+  * `SampleOptions/IsELike`: flag indicating whether the sample is electron (`True`) or muon (`False`) like
 
 ### `OscillationParameters:`
 This section defines the oscillation parameters which will be used to compute our Asimov data sample.
